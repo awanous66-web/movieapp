@@ -21,6 +21,13 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          cache: true
+
+      - name: Accept Android Licenses
+        run: yes | flutter doctor --android-licenses
+
+      - name: Generate Android platform files
+        run: flutter create . --platforms=android --org com.ultratechs
 
       - name: Get dependencies
         run: flutter pub get
