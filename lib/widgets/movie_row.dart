@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/movie.dart';
 import '../theme.dart';
+import '../utils/responsive.dart';
 import 'poster_card.dart';
 
 class MovieRow extends StatelessWidget {
@@ -21,7 +22,7 @@ class MovieRow extends StatelessWidget {
               color: AppColors.textWhite, fontSize: 18, fontWeight: FontWeight.bold)),
         ),
         SizedBox(
-          height: 210,
+          height: Responsive.rowHeight(context),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12),

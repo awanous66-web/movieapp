@@ -7,6 +7,7 @@ class AppColors {
   static const accentPink = Color(0xFFFF4D8D);
   static const textWhite  = Color(0xFFFFFFFF);
   static const textMuted  = Color(0xFFB8A9C2);
+  static const focusGlow  = Color(0xFFFF4D8D);
 }
 
 ThemeData buildTheme() {
@@ -24,5 +25,7 @@ ThemeData buildTheme() {
       titleTextStyle: TextStyle(
         color: AppColors.textWhite, fontSize: 20, fontWeight: FontWeight.bold),
     ),
+    // إبراز العناصر عند التركيز بالريموت
+    focusColor: AppColors.focusGlow,
   );
 }

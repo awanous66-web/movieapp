@@ -1,7 +1,7 @@
 name: movieapp
 description: MovieAPP UI
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   cached_network_image: ^3.4.1
+  media_kit: ^1.2.0
+  media_kit_video: ^1.3.0
+  media_kit_libs_video: ^1.0.6
 
 flutter:
   uses-material-design: true

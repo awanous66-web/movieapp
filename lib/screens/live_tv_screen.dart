@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../data/mock_data.dart';
+import '../data/real_data.dart';
 import '../theme.dart';
+import 'player_screen.dart';
 
 class LiveTvScreen extends StatelessWidget {
   const LiveTvScreen({super.key});
@@ -15,23 +16,29 @@ class LiveTvScreen extends StatelessWidget {
         itemCount: liveChannels.length,
         itemBuilder: (_, i) {
           final c = liveChannels[i];
-          return Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              color: AppColors.bgPanel,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: ListTile(
-              leading: const Icon(Icons.live_tv, color: AppColors.accentPink),
-              title: Text(c.title, style: const TextStyle(color: AppColors.textWhite)),
-              subtitle: const Text('مباشر', style: TextStyle(color: AppColors.textMuted)),
-              trailing: ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: AppColors.accentPink),
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('تشغيل: ${c.title}')));
-                },
-                child: const Text('مشاهدة'),
+          return Focus(
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                color: AppColors.bgPanel,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: ListTile(
+                leading: const Icon(Icons.live_tv, color: AppColors.accentPink),
+                title: Text(c.title, style: const TextStyle(color: AppColors.textWhite)),
+                subtitle: const Text('مباشر', style: TextStyle(color: AppColors.textMuted)),
+                trailing: ElevatedButton(
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.accentPink),
+                  onPressed: () {
+                    if (c.streamUrl == null) return;
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => PlayerScreen(title: c.title, url: c.streamUrl!),
+                      ),
+                    );
+                  },
+                  child: const Text('مشاهدة'),
+                ),
               ),
             ),
           );

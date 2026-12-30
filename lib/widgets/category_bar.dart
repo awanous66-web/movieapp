@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/movie.dart';
 import '../theme.dart';
+import '../utils/responsive.dart';
 
 class CategoryBar extends StatelessWidget {
   final List<CategoryItem> items;
@@ -9,8 +10,11 @@ class CategoryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final itemW = Responsive.isTv(context) ? 140 : 95;
+    final itemH = Responsive.isTv(context) ? 150 : 110;
+
     return SizedBox(
-      height: 110,
+      height: itemH + 10,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -18,23 +22,26 @@ class CategoryBar extends StatelessWidget {
         separatorBuilder: (_, __) => const SizedBox(width: 10),
         itemBuilder: (_, i) {
           final c = items[i];
-          return GestureDetector(
-            onTap: () => onTap(c),
-            child: Container(
-              width: 95,
-              decoration: BoxDecoration(
-                color: AppColors.bgPanel,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: Colors.white12),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(_iconFor(c.icon), color: AppColors.textWhite, size: 34),
-                  const SizedBox(height: 8),
-                  Text(c.name,
-                    style: const TextStyle(color: AppColors.textWhite, fontSize: 12)),
-                ],
+          return Focus(
+            child: GestureDetector(
+              onTap: () => onTap(c),
+              child: Container(
+                width: itemW,
+                decoration: BoxDecoration(
+                  color: AppColors.bgPanel,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.white12),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(_iconFor(c.icon), color: AppColors.textWhite,
+                         size: Responsive.isTv(context) ? 48 : 34),
+                    const SizedBox(height: 8),
+                    Text(c.name,
+                      style: const TextStyle(color: AppColors.textWhite, fontSize: 12)),
+                  ],
+                ),
               ),
             ),
           );

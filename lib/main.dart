@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:media_kit/media_kit.dart';
 import 'theme.dart';
 import 'screens/home_screen.dart';
 import 'screens/live_tv_screen.dart';
 
-void main() => runApp(const MovieApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  MediaKit.ensureInitialized();
+  runApp(const MovieApp());
+}
 
 class MovieApp extends StatelessWidget {
   const MovieApp({super.key});

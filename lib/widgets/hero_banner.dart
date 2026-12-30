@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../models/movie.dart';
 import '../theme.dart';
+import '../utils/responsive.dart';
 
 class HeroBanner extends StatefulWidget {
   final List<Movie> items;
@@ -18,8 +19,9 @@ class _HeroBannerState extends State<HeroBanner> {
 
   @override
   Widget build(BuildContext context) {
+    final h = Responsive.heroHeight(context);
     return SizedBox(
-      height: 240,
+      height: h,
       child: Stack(
         children: [
           PageView.builder(
@@ -55,13 +57,15 @@ class _HeroBannerState extends State<HeroBanner> {
                           style: const TextStyle(
                             color: AppColors.textWhite, fontSize: 24, fontWeight: FontWeight.bold)),
                         const SizedBox(height: 8),
-                        OutlinedButton(
-                          onPressed: () => widget.onPlay(m),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.textWhite,
-                            side: const BorderSide(color: AppColors.textWhite),
+                        Focus(
+                          child: OutlinedButton(
+                            onPressed: () => widget.onPlay(m),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.textWhite,
+                              side: const BorderSide(color: AppColors.textWhite),
+                            ),
+                            child: const Text('شاهد الحلقات'),
                           ),
-                          child: const Text('شاهد الحلقات'),
                         ),
                       ],
                     ),
