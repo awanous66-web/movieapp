@@ -10,8 +10,8 @@ class CategoryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final itemW = Responsive.isTv(context) ? 140 : 95;
-    final itemH = Responsive.isTv(context) ? 150 : 110;
+    final double itemW = Responsive.isTv(context) ? 140.0 : 95.0;
+    final double itemH = Responsive.isTv(context) ? 150.0 : 110.0;
 
     return SizedBox(
       height: itemH + 10,
@@ -36,7 +36,7 @@ class CategoryBar extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(_iconFor(c.icon), color: AppColors.textWhite,
-                         size: Responsive.isTv(context) ? 48 : 34),
+                         size: Responsive.isTv(context) ? 48.0 : 34.0),
                     const SizedBox(height: 8),
                     Text(c.name,
                       style: const TextStyle(color: AppColors.textWhite, fontSize: 12)),
