@@ -1,0 +1,15 @@
+name: movieapp
+description: MovieAPP UI
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cached_network_image: ^3.4.1
+
+flutter:
+  uses-material-design: true
